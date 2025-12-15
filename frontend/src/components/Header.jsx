@@ -26,7 +26,13 @@ const Header = () => {
   return (
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
-        <div className="logo" onClick={() => scrollToSection('hero')}>INOSPHERE</div>
+        <div className="logo" onClick={() => scrollToSection('hero')}>
+          <img 
+            src="https://customer-assets.emergentagent.com/job_inosphere-tech/artifacts/mj639vyw_Screenshot%202025-12-15%20201837.png" 
+            alt="Inosphere Logo" 
+            className="logo-img"
+          />
+        </div>
         
         <nav className={`nav ${mobileMenuOpen ? 'mobile-open' : ''}`}>
           <a onClick={() => scrollToSection('about')}>About</a>

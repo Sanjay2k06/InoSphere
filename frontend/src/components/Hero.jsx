@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import Robot from './Robot';
 import '../styles/Hero.css';
 
 const Hero = () => {
   const [typedText, setTypedText] = useState('');
-  const fullText = 'Creative Frontend Developer & UI Designer';
+  const fullText = 'Building Digital Excellence Through Innovation';
 
   useEffect(() => {
     let index = 0;
@@ -37,29 +37,33 @@ const Hero = () => {
 
   return (
     <section id="hero" className="hero-section">
+      <div className="hero-particles"></div>
       <div className="hero-container">
         <div className="hero-content">
+          <div className="hero-badge">
+            <Sparkles size={16} />
+            <span>Innovation Studio</span>
+          </div>
+
           <h1 className="hero-title">
             <span className="hero-name">INOSPHERE</span>
             <span className="hero-tagline">The World of Innovation</span>
           </h1>
 
-          <div className="hero-intro">
-            <p className="hero-person">Sanjay</p>
-            <p className="hero-role">{typedText}<span className="cursor">|</span></p>
-          </div>
+          <p className="hero-description">{typedText}<span className="cursor">|</span></p>
 
           <p className="hero-value">
-            I build modern, fast, and user-focused digital experiences that blend design and technology.
+            We are a technology-driven creative studio where three engineering students 
+            transform curiosity into cutting-edge digital solutions.
           </p>
 
           <div className="hero-cta">
             <button className="btn-primary" onClick={scrollToProjects}>
-              View My Work
+              Explore Our Work
               <ArrowRight size={20} />
             </button>
             <button className="btn-secondary" onClick={scrollToContact}>
-              Contact Me
+              Start a Project
             </button>
           </div>
         </div>
