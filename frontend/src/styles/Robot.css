@@ -1,0 +1,191 @@
+.robot-container {
+  width: 100%;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.robot-body {
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.robot-head {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border: 3px solid #D4AF73;
+  border-radius: 20px;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(212, 175, 115, 0.3);
+}
+
+.robot-antenna {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 30px;
+  background: #D4AF73;
+}
+
+.robot-antenna-ball {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: #D4AF73;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(212, 175, 115, 0.8);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(212, 175, 115, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(212, 175, 115, 1);
+  }
+}
+
+.robot-eyes {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.robot-eye {
+  width: 28px;
+  height: 28px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  position: relative;
+  overflow: visible;
+}
+
+.robot-eye-pupil {
+  width: 14px;
+  height: 14px;
+  background: #D4AF73;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+}
+
+.robot-mouth {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background: #D4AF73;
+  border-radius: 2px;
+}
+
+.robot-torso {
+  width: 100px;
+  height: 80px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border: 3px solid #D4AF73;
+  border-radius: 15px;
+  margin: 10px auto 0;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(212, 175, 115, 0.2);
+}
+
+.robot-panel {
+  width: 60px;
+  height: 50px;
+  background: rgba(212, 175, 115, 0.1);
+  border: 2px solid rgba(212, 175, 115, 0.3);
+  border-radius: 8px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.robot-arms {
+  display: flex;
+  justify-content: space-between;
+  width: 180px;
+  margin: -60px auto 0;
+  position: relative;
+}
+
+.robot-arm {
+  width: 15px;
+  height: 70px;
+  background: linear-gradient(180deg, #1a1a1a 0%, #2a2a2a 100%);
+  border: 2px solid #D4AF73;
+  border-radius: 8px;
+  animation: wave 2s ease-in-out infinite;
+}
+
+.robot-arm-left {
+  animation-delay: 0s;
+}
+
+.robot-arm-right {
+  animation-delay: 1s;
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .robot-container {
+    height: 300px;
+  }
+
+  .robot-head {
+    width: 100px;
+    height: 100px;
+  }
+
+  .robot-torso {
+    width: 80px;
+    height: 60px;
+  }
+
+  .robot-eyes {
+    gap: 24px;
+    margin-top: 30px;
+  }
+
+  .robot-eye {
+    width: 22px;
+    height: 22px;
+  }
+
+  .robot-eye-pupil {
+    width: 11px;
+    height: 11px;
+  }
+}
