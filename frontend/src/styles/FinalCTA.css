@@ -1,0 +1,87 @@
+.finalcta-section {
+  padding: 120px 7.6923%;
+  background: linear-gradient(135deg, rgba(212, 175, 115, 0.05) 0%, rgba(0, 0, 0, 1) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.finalcta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #D4AF73 50%, transparent 100%);
+}
+
+.finalcta-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.finalcta-content {
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid rgba(212, 175, 115, 0.3);
+  border-radius: 24px;
+  padding: 80px 60px;
+  box-shadow: 0 20px 60px rgba(212, 175, 115, 0.1);
+}
+
+.finalcta-title {
+  font-size: 42px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.finalcta-subtitle {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 48px;
+}
+
+.finalcta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.finalcta-buttons .btn-primary,
+.finalcta-buttons .btn-secondary {
+  padding: 18px 36px;
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .finalcta-section {
+    padding: 80px 20px;
+  }
+
+  .finalcta-content {
+    padding: 50px 30px;
+  }
+
+  .finalcta-title {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .finalcta-subtitle {
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+
+  .finalcta-buttons {
+    flex-direction: column;
+  }
+
+  .finalcta-buttons .btn-primary,
+  .finalcta-buttons .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
