@@ -1,0 +1,16 @@
+.home-container {
+  background: #000000;
+  min-height: 100vh;
+  color: #FFFFFF;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
