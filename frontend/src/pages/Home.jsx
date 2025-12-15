@@ -15,22 +15,9 @@ import Footer from '../components/Footer';
 import '../styles/Home.css';
 
 const Home = () => {
-  const [showSplash, setShowSplash] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSplash(false);
-    }, 3000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (showSplash) {
-    return <SplashScreen />;
-  }
-
   return (
     <div className="home-container">
+      <SplashScreen />
       <Header />
       <Hero />
       <About />
