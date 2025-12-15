@@ -9,31 +9,52 @@
   align-items: center;
   justify-content: center;
   z-index: 9999;
-  animation: fadeOut 0.5s ease-out 2.5s forwards;
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.splash-screen.revealed {
+  opacity: 0;
+  transform: scale(1.1);
+  pointer-events: none;
 }
 
 .splash-content {
   text-align: center;
-  animation: scaleIn 1s ease-out;
+  animation: scaleIn 1.2s ease-out;
+  position: relative;
 }
 
-.splash-logo {
-  font-size: 80px;
-  font-weight: 600;
-  background: linear-gradient(135deg, #D4AF73 0%, #C9A25D 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: 8px;
-  margin-bottom: 16px;
-  animation: glow 2s ease-in-out infinite;
+.splash-logo-img {
+  width: 600px;
+  height: auto;
+  max-width: 90vw;
+  animation: logoGlow 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 40px rgba(212, 175, 115, 0.6));
 }
 
-.splash-tagline {
-  font-size: 20px;
-  color: rgba(255, 255, 255, 0.7);
-  letter-spacing: 3px;
-  animation: fadeInUp 1s ease-out 0.5s both;
+.splash-scroll-indicator {
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: fadeInUp 1s ease-out 1s both;
+}
+
+.splash-scroll-indicator span {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-arrow {
+  width: 24px;
+  height: 24px;
+  border-right: 2px solid #D4AF73;
+  border-bottom: 2px solid #D4AF73;
+  transform: rotate(45deg);
+  animation: bounce 2s ease-in-out infinite;
 }
 
 @keyframes scaleIn {
@@ -44,13 +65,6 @@
   100% {
     transform: scale(1);
     opacity: 1;
-  }
-}
-
-@keyframes fadeOut {
-  to {
-    opacity: 0;
-    visibility: hidden;
   }
 }
 
@@ -65,23 +79,30 @@
   }
 }
 
-@keyframes glow {
+@keyframes logoGlow {
   0%, 100% {
-    filter: drop-shadow(0 0 20px rgba(212, 175, 115, 0.4));
+    filter: drop-shadow(0 0 40px rgba(212, 175, 115, 0.6));
   }
   50% {
-    filter: drop-shadow(0 0 40px rgba(212, 175, 115, 0.8));
+    filter: drop-shadow(0 0 80px rgba(212, 175, 115, 0.9));
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: rotate(45deg) translateY(0);
+  }
+  50% {
+    transform: rotate(45deg) translateY(10px);
   }
 }
 
 @media (max-width: 768px) {
-  .splash-logo {
-    font-size: 48px;
-    letter-spacing: 4px;
+  .splash-logo-img {
+    width: 90vw;
   }
   
-  .splash-tagline {
-    font-size: 14px;
-    letter-spacing: 2px;
+  .splash-scroll-indicator {
+    margin-top: 40px;
   }
 }
